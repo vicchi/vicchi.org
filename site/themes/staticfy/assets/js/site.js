@@ -47,7 +47,7 @@ vicchi.site = (function () {
         }).addTo(map);
         var scale = L.control.scale().addTo(map);
         var icon = L.icon({
-            iconUrl: 'https://status.vicchi.org/static/heroicons/24/solid/map-pin.svg',
+            iconUrl: 'https://status.vicchi.org/assets/static/heroicons/24/solid/map-pin.svg',
             iconSize: [24, 24],
             className: 'push-pin'
         });

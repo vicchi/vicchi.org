@@ -21,5 +21,5 @@ Previously I've been CTO of [what3words](https://what3words.com/), Head of APIs 
 
 I'm based in London, where I live with my family in Teddington. A commited Italophile, I'm also a science fiction fan who thinks that removing Deckard's noir voiceover from Blade Runner was utterly the right thing to do. Our house runs on Macs and macOS (because it's basically UNIX with a lovely user interface) and Raspberry Pi's; although an X-Box and Windows laptop have managed to creep in.
 
-I've been tweeting as [@vicchi](https://twitter.com/vicchi) since 2007, which has now been mostly supplanted by "tooting" as [@vicchi@mapstodon.space](@vicchi@mapstodon.space) and writing here at [www.vicchi.org](https://www.vicchi.org) since 2001. I'm the creator of the [Vaguely Rude Places Map](https://www.vaguelyrudeplacesmap.com/) and also put [Yahoo's WOEIDs](https://woeplanet.org/) back online.
+I've been tweeting as [@vicchi](https://twitter.com/vicchi) since 2007, which has now been mostly supplanted by "tooting" as [@vicchi@mapstodon.space](https://mapstodon.space/@vicchi) and writing here at [www.vicchi.org](https://www.vicchi.org) since 2001. I'm the creator of the [Vaguely Rude Places Map](https://www.vaguelyrudeplacesmap.com/) and also put [Yahoo's WOEIDs](https://woeplanet.org/) back online.
 

@@ -70,7 +70,8 @@ serve: build ## Build and locally serve the site
 
 .PHONY: deploy
 deploy: build	## Deploy to production
-	ansible-playbook playbooks/deploy.yml
+	(cd site && nikola deploy)
+	# ansible-playbook playbooks/deploy.yml
 
 # No .env file; fail the build
 else

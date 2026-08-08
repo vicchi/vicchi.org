@@ -9,12 +9,14 @@ import time
 import dateparser
 import emoji
 
+
 def emojify_filter(value: str) -> str:
     """
     Jinja2 custom filter to add CLDR short form emoji
     """
 
-    return emoji.emojize(f':{value}:', language='alias')
+    return emoji.emojize(f":{value}:", language="alias")
+
 
 def dateparser_filter(datestamp: str, datefmt: str) -> str:
     """
@@ -23,6 +25,7 @@ def dateparser_filter(datestamp: str, datefmt: str) -> str:
 
     dtobj = dateparser.parse(datestamp)
     return dtobj.strftime(datefmt)
+
 
 # !! This is the configuration of Nikola. !! #
 # !!  You should edit it to your liking.  !! #
@@ -47,7 +50,9 @@ SITE_URL = "https://www.vicchi.org/"
 # If not set, defaults to SITE_URL
 BASE_URL = "https://www.vicchi.org/"
 BLOG_EMAIL = "gary@vicchi.org"
-BLOG_DESCRIPTION = "Maps, Geospatial and Occasionally Technology, but Mostly Maps"  # (translatable)
+BLOG_DESCRIPTION = (
+    "Maps, Geospatial and Occasionally Technology, but Mostly Maps"  # (translatable)
+)
 
 # Nikola is multilingual!
 #
@@ -135,7 +140,7 @@ TRANSLATIONS = {
 # this pattern is also used for metadata:
 #     something.meta -> something.pl.meta
 
-TRANSLATIONS_PATTERN = '{path}.{lang}.{ext}'
+TRANSLATIONS_PATTERN = "{path}.{lang}.{ext}"
 
 # Links for the sidebar / navigation bar.  (translatable)
 # This is a dict.  The keys are languages, and values are tuples.
@@ -173,9 +178,7 @@ NAVIGATION_LINKS = {
 # Alternative navigation links. Works the same way NAVIGATION_LINKS does,
 # although themes may not always support them. (translatable)
 # (Bootstrap 4: right-side of navbar, Bootblog 4: right side of title)
-NAVIGATION_ALT_LINKS = {
-    DEFAULT_LANG: ()
-}
+NAVIGATION_ALT_LINKS = {DEFAULT_LANG: ()}
 
 # Name of the theme to use.
 THEME = "staticfy"
@@ -183,7 +186,7 @@ THEME = "staticfy"
 # A theme color. In default themes, it might be displayed by some browsers as
 # the browser UI color (eg. Chrome on Android). Other themes might also use it
 # as an accent color (the default ones don’t). Must be a HEX value.
-THEME_COLOR = '#5670d4'
+THEME_COLOR = "#5670d4"
 
 # Theme configuration. Fully theme-dependent. (translatable)
 # Samples for bootblog4 (enabled) and bootstrap4 (commented) follow.
@@ -196,18 +199,18 @@ THEME_COLOR = '#5670d4'
 THEME_CONFIG = {
     DEFAULT_LANG: {
         # Show the latest featured post in a large box, with the previewimage as its background.
-        'featured_large': False,
+        "featured_large": False,
         # Show the first (remaining) two featured posts in small boxes.
-        'featured_small': False,
+        "featured_small": False,
         # Show featured posts on mobile.
-        'featured_on_mobile': True,
+        "featured_on_mobile": True,
         # Show image in `featured_large` on mobile.
         # `featured_small` displays them only on desktop.
-        'featured_large_image_on_mobile': True,
+        "featured_large_image_on_mobile": True,
         # Strip HTML from featured post text.
-        'featured_strip_html': False,
+        "featured_strip_html": False,
         # Contents of the sidebar, If empty, the sidebar is not displayed.
-        'sidebar': ''
+        "sidebar": "",
     }
 }
 # Config for bootstrap4:
@@ -265,7 +268,7 @@ POSTS = (
 )
 PAGES = (
     ("pages/*.md", "pages", "page.tmpl"),
-    ('pages/now.md', 'pages', 'now.tmpl'),
+    ("pages/now.md", "pages", "now.tmpl"),
     ("pages/*.rst", "pages", "page.tmpl"),
     ("pages/*.txt", "pages", "page.tmpl"),
     ("pages/*.html", "pages", "page.tmpl"),
@@ -335,18 +338,18 @@ TIMEZONE = "Europe/London"
 # 'markdown' is Markdown
 # 'html' assumes the file is HTML and just copies it
 COMPILERS = {
-    "rest": ['.rst', '.txt'],
-    "markdown": ['.md', '.mdown', '.markdown'],
-    "textile": ['.textile'],
-    "txt2tags": ['.t2t'],
-    "bbcode": ['.bb'],
-    "wiki": ['.wiki'],
-    "ipynb": ['.ipynb'],
-    "html": ['.html', '.htm'],
+    "rest": [".rst", ".txt"],
+    "markdown": [".md", ".mdown", ".markdown"],
+    "textile": [".textile"],
+    "txt2tags": [".t2t"],
+    "bbcode": [".bb"],
+    "wiki": [".wiki"],
+    "ipynb": [".ipynb"],
+    "html": [".html", ".htm"],
     # PHP files are rendered the usual way (i.e. with the full templates).
     # The resulting files have .php extensions, making it possible to run
     # them without reconfiguring your server to recognize them.
-    "php": ['.php'],
+    "php": [".php"],
     # Pandoc detects the input from the source filename
     # but is disabled by default as it would conflict
     # with many of the others.
@@ -448,7 +451,7 @@ TAG_PAGES_ARE_INDEXES = True
 # If you do not want to display a tag publicly, you can mark it as hidden.
 # The tag will not be displayed on the tag list page and posts.
 # Tag pages will still be generated.
-HIDDEN_TAGS = ['mathjax']
+HIDDEN_TAGS = ["mathjax"]
 
 # Only include tags on the tag list/overview page if there are at least
 # TAGLIST_MINIMUM_POSTS number of posts or more with every tag. Every tag
@@ -595,7 +598,7 @@ HIDDEN_CATEGORIES = []
 # If you do not want to display an author publicly, you can mark it as hidden.
 # The author will not be displayed on the author list page.
 # Author pages and links to them will still be generated.
-HIDDEN_AUTHORS = ['Guest']
+HIDDEN_AUTHORS = ["Guest"]
 
 # Allow multiple, comma-separated authors for a post? (Requires theme support, present in built-in themes)
 # MULTIPLE_AUTHORS_PER_POST = False
@@ -607,9 +610,7 @@ HIDDEN_AUTHORS = ['Guest']
 
 # Optional HTML that displayed on “main” blog index.html files.
 # May be used for a greeting. (translatable)
-FRONT_INDEX_HEADER = {
-    DEFAULT_LANG: ''
-}
+FRONT_INDEX_HEADER = {DEFAULT_LANG: ""}
 
 # Create per-month archives instead of per-year
 # CREATE_MONTHLY_ARCHIVE = False
@@ -640,7 +641,7 @@ ARCHIVES_ARE_INDEXES = True
 # rel_path: a relative URL to the current page/post (default)
 # full_path: a URL with the full path from the root
 # absolute: a complete URL (that includes the SITE_URL)
-URL_TYPE = 'full_path'
+URL_TYPE = "full_path"
 
 # Extension for RSS feed files
 RSS_EXTENSION = ".xml"
@@ -694,9 +695,9 @@ REDIRECTIONS = []
 # named `default` will be executed.  You can use as many presets
 # in a `nikola deploy` command as you like.
 DEPLOY_COMMANDS = {
-    'default': [
-        "rsync --progress -e ssh -rav --delete public ubuntu@web.vicchi.org:/var/www/vicchi.org/site/",
-        "rsync --progress -e ssh -rav --delete statuslog.json ubuntu@web.vicchi.org:/var/www/feed-proxy/data-stores/static/"
+    "default": [
+        "rsync --progress -e ssh -rav --delete public/ manager@web.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
+        "rsync --progress -e ssh -rav --delete statuslog.json manager@web.vicchi.org:/var/cloud/feeds-api/storage/feeds-api/static/",
     ]
 }
 
@@ -704,11 +705,11 @@ DEPLOY_COMMANDS = {
 # For more details, read the manual:
 # https://getnikola.com/handbook.html#deploying-to-github
 # You will need to configure the deployment branch on GitHub.
-GITHUB_SOURCE_BRANCH = 'src'
-GITHUB_DEPLOY_BRANCH = 'master'
+GITHUB_SOURCE_BRANCH = "src"
+GITHUB_DEPLOY_BRANCH = "master"
 
 # The name of the remote where you wish to push to, using github_deploy.
-GITHUB_REMOTE_NAME = 'origin'
+GITHUB_REMOTE_NAME = "origin"
 
 # Whether or not github_deploy should commit to the source branch automatically
 # before deploying.
@@ -717,7 +718,7 @@ GITHUB_COMMIT_SOURCE = True
 # Where the output site should be located
 # If you don't use an absolute path, it will be considered as relative
 # to the location of conf.py
-OUTPUT_FOLDER = 'public'
+OUTPUT_FOLDER = "public"
 
 # where the "cache" of partial generated content should be located
 # default: 'cache'
@@ -884,7 +885,7 @@ GALLERIES_DEFAULT_THUMBNAIL = None
 # but a different naming template can be configured with IMAGE_THUMBNAIL_FORMAT).
 # Panoramas (aspect ratio over 3:1) get 4x larger thumbnails due to scaling issues.
 
-IMAGE_FOLDERS = {'images': 'images'}
+IMAGE_FOLDERS = {"images": "images"}
 # IMAGE_THUMBNAIL_SIZE = 400
 # IMAGE_THUMBNAIL_FORMAT = '{name}.thumbnail{ext}'
 
@@ -934,7 +935,7 @@ INDEXES_STATIC = False
 # for the full URL with the page number of the main page to the normal (shorter) main
 # page URL.
 # INDEXES_PRETTY_PAGE_URL = False
-INDEXES_PRETTY_PAGE_URL = ['page', '{number}', '{index_file}']
+INDEXES_PRETTY_PAGE_URL = ["page", "{number}", "{index_file}"]
 
 
 # If the following is true, a page range navigation will be inserted to indices.
@@ -956,7 +957,7 @@ SHOW_INDEX_PAGE_NAVIGATION = True
 # This list MAY be incomplete since pygments adds styles every now and then.
 # Check with list(pygments.styles.get_all_styles()) in an interpreter.
 #
-CODE_COLOR_SCHEME = 'github-dark'
+CODE_COLOR_SCHEME = "github-dark"
 
 # FAVICONS contains (name, file, size) tuples.
 # Used to create favicon link like this:
@@ -984,7 +985,7 @@ INDEX_TEASERS = True
 
 # 'Read more...' for the index page, if INDEX_TEASERS is True (translatable)
 # INDEX_READ_MORE_LINK = '<p class="more"><a href="{link}">{read_more}…</a></p>'
-INDEX_READ_MORE_LINK = ''
+INDEX_READ_MORE_LINK = ""
 # 'Read more...' for the feeds, if FEED_TEASERS is True (translatable)
 FEED_READ_MORE_LINK = '<p><a href="{link}">{read_more}…</a> ({min_remaining_read})</p>'
 
@@ -1033,15 +1034,15 @@ CONTENT_FOOTER_FORMATS = {
             "email": BLOG_EMAIL,
             "author": BLOG_AUTHOR,
             "date": time.gmtime().tm_year,
-            "license": LICENSE
-        }
+            "license": LICENSE,
+        },
     )
 }
 
 # A simple copyright tag for inclusion in RSS feeds that works just
 # like CONTENT_FOOTER and CONTENT_FOOTER_FORMATS
 RSS_COPYRIGHT = 'Contents © {date} <a href="mailto:{email}">{author}</a> {license}'
-RSS_COPYRIGHT_PLAIN = 'Contents © {date} {author} {license}'
+RSS_COPYRIGHT_PLAIN = "Contents © {date} {author} {license}"
 RSS_COPYRIGHT_FORMATS = CONTENT_FOOTER_FORMATS
 
 # To use comments, you can choose between different third party comment
@@ -1080,11 +1081,7 @@ STRIP_INDEXES = True
 # from indexing and other robotic spidering. * is supported. Will only be effective
 # if SITE_URL points to server root. The list is used to exclude resources from
 # /robots.txt and /sitemap.xml, and to inform search engines about /sitemapindex.xml.
-ROBOTS_EXCLUSIONS = [
-    "/downloads/*",
-    "/assets/*",
-    "/wp-content/*"
-    ]
+ROBOTS_EXCLUSIONS = ["/downloads/*", "/assets/*", "/wp-content/*"]
 
 # Instead of putting files in <slug>.html, put them in <slug>/index.html.
 # No web server configuration is required. Also enables STRIP_INDEXES.
@@ -1161,10 +1158,10 @@ PRETTY_URLS = True
 # Defaults are markdown.extensions.(fenced_code|codehilite|extra)
 # markdown.extensions.meta is required for Markdown metadata.
 MARKDOWN_EXTENSIONS = [
-    'markdown.extensions.fenced_code',
-    'markdown.extensions.codehilite',
-    'markdown.extensions.extra',
-    'markdown.extensions.meta'
+    "markdown.extensions.fenced_code",
+    "markdown.extensions.codehilite",
+    "markdown.extensions.extra",
+    "markdown.extensions.meta",
 ]
 
 # Options to be passed to markdown extensions (See https://python-markdown.github.io/reference/)
@@ -1373,11 +1370,11 @@ GENERATE_ATOM = True
 # Images displayed come from the `previewimage` meta tag.
 # You can specify the card type by using the `card` parameter in TWITTER_CARD.
 TWITTER_CARD = {
-    'use_twitter_cards': True,  # enable Twitter Cards
-    'card': 'summary',          # Card type, you can also use 'summary_large_image',
-                                  # see https://dev.twitter.com/cards/types
+    "use_twitter_cards": True,  # enable Twitter Cards
+    "card": "summary",  # Card type, you can also use 'summary_large_image',
+    # see https://dev.twitter.com/cards/types
     # 'site': '@website',         # twitter nick for the website
-    'creator': '@vicchi',     # Username for the content creator / author.
+    "creator": "@vicchi",  # Username for the content creator / author.
 }
 
 # Bundle JS and CSS into single files to make site loading faster in a HTTP/1.1
@@ -1439,55 +1436,49 @@ WARN_ABOUT_TAG_METADATA = False
 # Templates will use those filters, along with the defaults.
 # Consult your engine's documentation on filters if you need help defining
 # those.
-TEMPLATE_FILTERS = {
-    'dateparser': dateparser_filter,
-    'emojify': emojify_filter
-}
+TEMPLATE_FILTERS = {"dateparser": dateparser_filter, "emojify": emojify_filter}
 
 # Put in global_context things you want available on all your templates.
 # It can be anything, data, functions, modules, etc.
 GLOBAL_CONTEXT = {
-    'version': '1.0.0',
-    'links': {
-        'mail': 'gary@vicchi.org',
-        'github': 'https://github.com/vicchi/',
-        'lastfm': 'https://www.last.fm/user/vicchi',
-        'listenbrainz': 'https://listenbrainz.org/user/vicchi/',
-        'trakt': 'https://trakt.tv/users/garygale',
-        'twitter': 'https://twitter.com/vicchi',
-        'coffee': 'https://www.buymeacoffee.com/vicchi',
-        'linkedin': 'https://www.linkedin.com/in/garygale/',
-        'flickr': 'https://www.flickr.com/people/vicchi/',
-        'mastodon': 'https://mapstodon.space/@vicchi'
+    "version": "1.0.0",
+    "links": {
+        "mail": "gary@vicchi.org",
+        "github": "https://github.com/vicchi/",
+        "lastfm": "https://www.last.fm/user/vicchi",
+        "listenbrainz": "https://listenbrainz.org/user/vicchi/",
+        "trakt": "https://trakt.tv/users/garygale",
+        "twitter": "https://twitter.com/vicchi",
+        "coffee": "https://www.buymeacoffee.com/vicchi",
+        "linkedin": "https://www.linkedin.com/in/garygale/",
+        "flickr": "https://www.flickr.com/people/vicchi/",
+        "mastodon": "https://mapstodon.space/@vicchi",
     },
-    'status': {
-        'emoji': 'coffee',
-        'content': 'Cleaning and stitching open data sets together'
+    "status": {
+        "emoji": "coffee",
+        "content": "Cleaning and stitching open data sets together",
     },
-    'bio': "I'm Gary ... a Husband, Father, CTO at Kamma, geotechnologist, map geek, coffee addict, Sci-fi fan, UNIX and Mac user",
-    'now': {
-        'name': 'Loading',
-        'artist': 'Loading',
-        'image': 'https://status.vicchi.org/static/heroicons/24/solid/musical-note.svg',
-        'count': 0,
-        'tracks': 8,
-        'artists': 8,
-        'releases': 8
+    "bio": "I'm Gary ... a Husband, Father, CTO at Kamma, geotechnologist, map geek, coffee addict, Sci-fi fan, UNIX and Mac user",
+    "now": {
+        "name": "Loading",
+        "artist": "Loading",
+        "image": "https://status.vicchi.org/static/heroicons/24/solid/musical-note.svg",
+        "count": 0,
+        "tracks": 8,
+        "artists": 8,
+        "releases": 8,
     },
-    'indieweb': {
-        'metadata': {
-            'rel': 'indieauth-metadata',
-            'url': 'http://auth.vicchi.org/metadata'
+    "indieweb": {
+        "metadata": {
+            "rel": "indieauth-metadata",
+            "url": "http://auth.vicchi.org/metadata",
         },
-        'authorization': {
-            'rel': 'authorization_endpoint',
-            'url': 'http://auth.vicchi.org/auth'
+        "authorization": {
+            "rel": "authorization_endpoint",
+            "url": "http://auth.vicchi.org/auth",
         },
-        'token': {
-            'rel': 'token_endpoint',
-            'url': 'http://auth.vicchi.org/token'
-        }
-    }
+        "token": {"rel": "token_endpoint", "url": "http://auth.vicchi.org/token"},
+    },
 }
 
 # Add functions here and they will be called with template

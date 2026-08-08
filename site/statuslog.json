@@ -2,12 +2,12 @@
     "bio": "I'm Gary ... a Husband, Father, CTO at Kamma, geotechnologist, map geek, coffee addict, Sci-fi fan, UNIX and Mac user",
     "status": [
         {
-            "emoji": "☕",
-            "content": "Cleaning and stitching open data sets together"
+            "emoji": "🇬🇧",
+            "content": "Building a UK geocoder with open data (mainly)"
         },
         {
-            "emoji": "💻",
-            "content": "Enjoying my new 1 gigbit fibre-to-the-home network connection"
+            "emoji": "🤖",
+            "content": "Playing digital whack-a-mole against AI bots and scrapers"
         }
     ]
 }
