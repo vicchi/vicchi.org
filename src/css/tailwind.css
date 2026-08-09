@@ -1,17 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * `source(none)` disables v4's automatic source detection so the explicit
+ * `@source` globs below are the only content sources, matching what the v3
+ * `content` key in tailwind.config.js used to do. Paths are relative to this
+ * file.
+ *
+ * Widened from the v3 `templates/*.tmpl` to `**` so classes used only in
+ * includes/ and includes/macros/ are picked up from the templates themselves
+ * rather than relying on a previously built site/public.
+ */
+@import "tailwindcss" source(none);
+
+@source "../../site/themes/staticfy/templates/**/*.tmpl";
+@source "../../site/pages/**/*.md";
+@source "../../site/posts/**/*.md";
+
+@plugin "@tailwindcss/typography";
+
+/* site.js toggles a `dark` class on <html>; replaces v3's `darkMode: 'class'` */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'InterVariable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+        'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* v4 has no --background-image-* theme namespace, so this is a custom utility */
+@utility bg-cover-gradient {
+    background-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .15) 70%, rgba(0, 0, 0, .5));
+}
+
+/*
+ * Ported from the `typography` theme extension in the v3 tailwind.config.js.
+ * Deliberately unlayered: v4 aliases the typography plugin's addComponents() to
+ * addUtilities(), so `.prose` now lands in the `utilities` layer and anything in
+ * @layer components would lose to it. Unlayered CSS beats every layer.
+ *
+ * Setting the non-invert custom properties only is enough — being unlayered,
+ * these also win over `dark:prose-invert`, which is what the v3 config's literal
+ * colours did too.
+ */
+.prose {
+    --tw-prose-links: var(--color-purple-500);
+    --tw-prose-pre-bg: var(--color-gray-900);
+}
+
+.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+    color: var(--color-purple-400) !important;
+}
+
+.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--color-purple-400);
+}
+
+.prose :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    border: 1px solid var(--color-gray-700);
+}
+
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--color-gray-50) !important;
+    background-color: var(--color-gray-900);
+    border-radius: 0.25rem;
+    padding: 0.25rem;
+}
+
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+    content: none;
+}
 
 /*noinspection Annotator*/
 ::-moz-selection {
-    color: theme(colors.white);
-    background: theme(colors.purple.400);
+    color: var(--color-white);
+    background: var(--color-purple-400);
 }
 
 /*noinspection Annotator*/
 ::selection {
-    color: theme(colors.white);
-    background: theme(colors.purple.400);
+    color: var(--color-white);
+    background: var(--color-purple-400);
 }
 
 .toggle-light {
@@ -34,14 +101,19 @@
     @apply inline;
 }
 
+/*
+ * Was `@apply text-purple-500 !important` under v3; written out longhand because
+ * v4 moved the important modifier to a `text-purple-500!` suffix and plain CSS
+ * sidesteps the question entirely.
+ */
 .active {
-    @apply text-purple-500 !important;
+    color: var(--color-purple-500) !important;
 }
 
 .active:hover,
 .active:active,
 .active:focus {
-    @apply text-purple-400 !important;
+    color: var(--color-purple-400) !important;
 }
 
 .header-anchor {
@@ -62,9 +134,9 @@ h2 > a.header-anchor {
 }
 
 .leaflet-control-attribution {
-        @apply text-purple-500 !important;
+        color: var(--color-purple-500) !important;
 }
 
 .leaflet-control-attribution > a {
-        @apply text-purple-500 !important;
+        color: var(--color-purple-500) !important;
 }

@@ -3,7 +3,7 @@
 .DS_Store
 node_modules/
 __pycache__/
-site/.doit.db
+site/.doit.db*
 site/cache/
 site/public/
 site/state_data.json

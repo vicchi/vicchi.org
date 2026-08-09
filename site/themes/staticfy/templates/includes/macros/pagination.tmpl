@@ -51,7 +51,7 @@
     {% endif %}
 
     <div class="flex flex-row items-center" data-current="{{ current_page }}">
-        <select id="pagination" class="block cursor-pointer w-12 h-12 rounded-full text-white dark:text-gray-900 bg-purple-500 hover:bg-purple-500 dark:hover:bg-purple-300 mr-1 focus-visible:outline-none focus-visible:bg-purple-400 appearance-none text-center" style="text-align-last:center">
+        <select id="pagination" class="block cursor-pointer w-12 h-12 rounded-full text-white dark:text-gray-900 bg-purple-500 hover:bg-purple-500 dark:hover:bg-purple-300 mr-1 focus-visible:outline-hidden focus-visible:bg-purple-400 appearance-none text-center" style="text-align-last:center">
             {% for pagenum, link in enumerate(page_links) %}
                 <option {% if pagenum == current_page %}selected{% endif %} data-link="{{ link }}" value="{{ loop.index0 }}">{{ loop.index }}</option>
             {% endfor %}

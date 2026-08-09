@@ -36,8 +36,7 @@ help: ## Show this help message
 .PHONY: setup
 setup:
 	yarn install
-	pip install --upgrade pip
-	pip install -r requirements.txt
+	uv sync
 	cp -R node_modules/staticfy-theme/themes site/
 
 PHONY: theme-scripts
@@ -45,8 +44,8 @@ theme-scripts: node_modules/leaflet/dist/leaflet.js*
 	cp src/js/${THEME_CONFIG} $(ASSETS_DIR)/js/config.js
 
 .PHONY: theme-css
-theme-css: site tailwind.config.js src/css/tailwind.css
-	npx tailwindcss --input src/css/tailwind.css --output $(ASSETS_DIR)/css/tailwind.css
+theme-css: src/css/tailwind.css
+	npx @tailwindcss/cli --input src/css/tailwind.css --output $(ASSETS_DIR)/css/tailwind.css
 
 
 .PHONY: clean
@@ -59,7 +58,7 @@ clean: ## Clean everything
 site:	## Build the site content
 	(cd site && nikola build --conf=${NIKOLA_CONFIG})
 
-BUILD_TARGETS := site theme-scripts theme-css
+BUILD_TARGETS := theme-scripts theme-css site
 
 .PHONY: build
 build: $(BUILD_TARGETS) ## Build everything
