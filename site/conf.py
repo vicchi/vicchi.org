@@ -696,8 +696,8 @@ REDIRECTIONS = []
 # in a `nikola deploy` command as you like.
 DEPLOY_COMMANDS = {
     "default": [
-        "rsync --progress -e ssh -rav --delete public/ manager@web.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
-        "rsync --progress -e ssh -rav --delete statuslog.json manager@web.vicchi.org:/var/cloud/feeds-api/storage/feeds-api/static/",
+        "rsync --progress -e ssh -rav --delete public/ manager@fielding.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
+        "rsync --progress -e ssh -rav --delete statuslog.json manager@fielding.vicchi.org:/var/cloud/feeds-api/storage/feeds-api/static/",
     ]
 }
 
