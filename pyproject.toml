@@ -3,9 +3,10 @@ name = "vicchi-org"
 version = "4.0.0"
 description = "The vicchi.org site"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "dateparser>=1.3.0",
     "emoji>=2.15.0",
-    "nikola[extras]>=8.3.3",
+    "Jinja2>=3.1.0",
+    "nikola>=8.3.3",
 ]
