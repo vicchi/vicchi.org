@@ -1,0 +1,294 @@
+:root{
+  color-scheme: light dark;
+  --paper:#FCFAF4;          /* map face */
+  --ink:#1B1815;            /* names, buildings */
+  --ink-soft:#5E5A52;
+  --orange:#E4670E;         /* cover band */
+  --orange-deep:#B84E06;
+  --orange-relief:#EE8C4E;  /* contours under the cover, a lighter tint of it */
+  --contour:#C08243;        /* contour lines */
+  --contour-text:#8A4A12;   /* contour values and section labels */
+  --grid:#A6CDE4;           /* National Grid, 1 km */
+  --panel:rgba(252,250,244,.94); /* knockout behind text, as OS masks labels */
+  --row:#2E7D32;            /* public rights of way */
+  --cover-text:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#15130F;
+    --ink:#EFE9DC;
+    --ink-soft:#A8A192;
+    --orange:#F07A22;
+    --orange-deep:#C25A0F;
+    --orange-relief:#F6A468;
+    --contour:#9E6C36;
+    --contour-text:#E3AE6E;
+    --grid:#2E4A5B;
+    --panel:rgba(21,19,15,.94);
+    --row:#5DB562;
+    --cover-text:#15130F;
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding:clamp(.5rem,2.5vw,2.5rem);
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Mulish,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:clamp(1rem,.95rem + .25vw,1.075rem);
+  line-height:1.62;
+  font-variant-numeric:tabular-nums;
+  text-underline-offset:.18em;
+}
+
+/* ---------- the sheet: map face with 1 km National Grid ---------- */
+.sheet{
+  max-width:53rem;
+  margin:0 auto;
+  border:1px solid var(--ink);
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 68px),
+    repeating-linear-gradient(180deg,var(--grid) 0 1px,transparent 1px 68px);
+  background-position:0 0;
+}
+
+/* ---------- cover band ---------- */
+.cover{
+  position:relative;
+  overflow:hidden;
+  background:var(--orange);
+  color:var(--cover-text);
+  padding:clamp(1.4rem,4vw,2.4rem) clamp(1.2rem,4vw,3rem);
+  display:flex;
+  gap:1.5rem;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+/* contours run under the cover, as they do under the sheet name on a real
+   Explorer. Painted a lighter tint of the band itself rather than knocked out
+   of the text colour, so the stack reads base > contours > text */
+.relief{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  color:var(--orange-relief);
+  pointer-events:none;
+}
+/* the flex children are static, so they would paint under the positioned
+   underlay; making them positioned puts them back on top by DOM order */
+.ident,
+.sheetno{position:relative}
+/* photograph, as carried on an Explorer cover */
+.ident{
+  display:flex;
+  gap:clamp(.9rem,3vw,1.5rem);
+  align-items:flex-end;
+  min-width:0;
+}
+.portrait{
+  flex:none;
+  width:clamp(4.75rem,16vw,8rem);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+  border:2px solid currentColor;
+}
+.series{
+  font-family:Archivo,sans-serif;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.85;
+  margin:0 0 .5rem;
+}
+h1{
+  font-family:Archivo,sans-serif;
+  font-weight:700;
+  font-size:clamp(2.3rem,8.5vw,4.25rem);
+  line-height:.94;
+  letter-spacing:-.02em;
+  margin:0;
+}
+.strap{
+  font-size:clamp(.95rem,2.8vw,1.15rem);
+  font-weight:600;
+  margin:.55rem 0 0;
+  max-width:30ch;
+}
+.sheetno{
+  flex:none;
+  border:2px solid currentColor;
+  padding:.5rem .85rem;
+  text-align:center;
+  line-height:1.1;
+}
+.sheetno b{
+  display:block;
+  font-family:Archivo,sans-serif;
+  font-size:1.9rem;
+  font-weight:700;
+}
+.sheetno span{
+  font-size:.6rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* ---------- map face: text panel knocked out of the grid ---------- */
+.face{
+  margin:clamp(.6rem,2.2vw,1.5rem);
+  padding:clamp(1.3rem,4vw,2.75rem);
+  background:var(--panel);
+  border:1px solid var(--grid);
+}
+
+/* contour divider with the section name set in the break, as a contour value */
+.contour{
+  display:flex;
+  align-items:center;
+  gap:.85rem;
+  color:var(--contour);
+  margin:2.6rem 0 1.3rem;
+}
+.contour:first-child{margin-top:0}
+.contour svg{flex:1;height:12px;min-width:1.5rem}
+.contour h2{
+  flex:none;
+  font-family:Archivo,sans-serif;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  margin:0;
+  color:var(--contour-text);
+}
+.gloss{
+  font-style:italic;
+  font-size:.92rem;
+  color:var(--ink-soft);
+  margin:-.55rem 0 1.35rem;
+  /* No measure cap: ch is font-relative, so any character count set here is a
+     shorter line than the face is wide, and the gloss broke mid-sentence with
+     empty space left over. Let it run to the panel and reflow with it */
+  max-width:none;
+  text-wrap:pretty;
+}
+
+/* No measure cap here either; the body copy reflows with the panel */
+p{margin:0 0 1.05rem;max-width:none}
+p:last-child{margin-bottom:0}
+
+a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px}
+a:hover{color:var(--orange-deep)}
+a:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:2px}
+
+/* ---------- track: rows ruled as public footpath ---------- */
+.track div,
+.posts li{
+  padding:.72rem 0;
+  background-image:repeating-linear-gradient(90deg,var(--row) 0 7px,transparent 7px 13px);
+  background-size:100% 2px;
+  background-position:0 100%;
+  background-repeat:no-repeat;
+}
+.track div{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:.15rem 1.5rem;
+  align-items:baseline;
+}
+.role{font-weight:600;margin:0}
+.role span{font-weight:400;color:var(--ink-soft)}
+.fix{
+  margin:0;
+  font-family:Archivo,sans-serif;
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.06em;
+  color:var(--contour-text);
+  white-space:nowrap;
+  text-align:right;
+}
+.current .role::after{
+  content:"";
+  display:inline-block;
+  width:.42rem;height:.42rem;
+  margin-left:.5rem;
+  border-radius:50%;
+  background:var(--orange);
+}
+
+/* ---------- writing ---------- */
+.posts{list-style:none;margin:0;padding:0}
+.posts a{font-weight:600;text-decoration:none}
+.posts a:hover{text-decoration:underline}
+.posts time{
+  display:block;
+  font-family:Archivo,sans-serif;
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* ---------- key ---------- */
+.key{
+  list-style:none;margin:0;padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));
+  gap:.35rem 1.75rem;
+}
+.key a{
+  display:grid;
+  grid-template-columns:1.9rem 1fr;
+  align-items:center;
+  padding:.35rem 0;
+  text-decoration:none;
+}
+.key a:hover .label{text-decoration:underline;text-decoration-color:var(--orange)}
+.key svg{color:var(--orange);width:22px;height:10px}
+
+/* ---------- footer with 1:25 000 scale bar ---------- */
+footer{
+  margin-top:2.75rem;
+  padding-top:1.2rem;
+  border-top:1px solid var(--ink);
+}
+.scalebar{
+  height:9px;
+  width:min(15rem,70%);
+  border:1px solid var(--ink);
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 25%,transparent 25% 50%);
+}
+.scalelabels{
+  display:flex;
+  justify-content:space-between;
+  width:min(15rem,70%);
+  margin:.25rem 0 1rem;
+}
+.meta,.scalelabels{
+  font-family:Archivo,sans-serif;
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  max-width:none;
+}
+
+@media (max-width:34rem){
+  .sheet{background-size:44px 44px,44px 44px}
+  .track div{grid-template-columns:1fr}
+  .fix{text-align:left}
+  .cover{align-items:flex-start}
+  .ident{align-items:flex-start}
+}

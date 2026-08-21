@@ -1,0 +1,176 @@
+{#  -*- coding: utf-8 -*- #}
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <title>{{ post.title(lang)|e }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ post.meta('description')|e }}">
+    <link rel="canonical" href="{{ garygale_url }}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ post.title(lang)|e }}">
+    <meta property="og:description" content="This is Gary; Geotechnologist, map addict, geographer and occasional DJ">
+    <meta property="og:url" content="{{ garygale_url }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta name="geo.placename" content="Teddington, London">
+    <meta name="geo.position" content="51.424466;-0.332573">
+    <meta name="geo.region" content="GB-RIC">
+    <meta name="ICBM" content="51.424466, -0.332573">
+    <link rel="me" href="https://mapstodon.space/@vicchi">
+    <link rel="alternate" type="application/rss+xml" title="Gary Gale's blog" href="https://www.vicchi.org/feeds/rss.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Mulish:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/garygale.css?v={{ garygale_css_v }}">
+</head>
+
+<body>
+    <div class="sheet">
+        <header class="cover h-card">
+            <svg class="relief" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+                    <path d="M0 30C2 29 8 27 12 25C17 23 21 22 25 20C29 19 33 17 37 16C41 14 46 13 50 11C54 10 58 8 62 7C66 6 71 4 74 3C78 2 81 0 82 0"/>
+                    <path d="M0 53C2 52 8 49 12 47C17 45 21 43 25 41C29 39 33 38 37 36C41 34 46 33 50 31C54 30 58 28 62 27C66 25 70 24 74 22C79 21 83 20 87 18C91 17 95 16 99 14C103 12 108 11 112 9C116 7 121 4 124 2C127 1 127 0 128 0"/>
+                    <path d="M0 71C2 70 8 67 11 64C15 62 19 60 23 58C27 56 31 54 35 52C39 50 43 49 47 47C51 45 55 43 59 42C63 40 67 39 72 37C76 36 80 34 84 33C88 32 93 30 97 29C101 28 106 26 110 25C114 23 118 22 122 20C126 18 130 16 134 14C137 12 141 9 145 6C149 4 155 1 157 0C159 -1 157 0 157 0"/>
+                    <path d="M0 89C2 88 7 83 11 81C14 78 18 76 21 73C25 71 29 68 33 66C37 64 41 62 45 60C49 58 53 56 57 54C61 52 66 50 70 49C74 47 78 46 82 44C86 43 91 42 95 40C100 39 105 38 109 37C113 35 117 34 121 33C125 32 130 30 134 28C138 26 141 24 145 21C149 19 152 16 156 13C159 11 163 9 167 7C171 5 176 4 180 4C185 3 189 3 194 2C198 2 203 2 207 3C212 3 216 3 221 3C225 4 229 4 234 4C238 4 243 4 247 4C252 4 256 4 261 4C265 5 270 4 274 5C278 5 283 5 287 5C292 5 296 5 301 5C305 6 310 6 314 6C319 6 323 7 327 7C332 7 336 8 341 8C345 8 350 8 354 8C359 8 363 8 368 8C372 7 376 7 381 6C385 5 391 3 394 3C397 2 399 1 400 1"/>
+                    <path d="M185 112C183 112 176 113 172 115C168 117 163 121 162 125C162 128 164 133 167 136C170 139 175 140 179 141C184 141 189 141 193 140C197 140 202 139 205 136C208 133 211 128 210 125C209 121 205 117 201 115C198 113 191 112 188 112C185 111 188 111 185 112Z"/>
+                    <path d="M0 113C1 111 5 106 8 102C10 99 13 96 17 92C20 89 23 86 27 84C30 81 34 78 38 76C42 73 46 71 50 68C54 66 58 64 62 62C66 60 70 58 74 57C79 55 83 54 87 52C91 51 96 50 100 48C105 47 109 46 113 45C118 44 122 43 127 42C131 41 135 40 139 38C143 36 147 34 151 32C154 29 158 25 161 23C165 20 169 17 173 15C177 13 181 12 185 11C189 10 194 10 199 9C203 9 207 10 212 10C216 10 221 10 225 11C230 11 234 11 239 12C243 12 248 12 252 13C256 13 261 13 265 13C270 13 274 13 279 14C283 14 288 14 292 15C297 15 301 15 305 16C310 17 314 17 319 18C323 19 328 20 332 20C337 21 341 22 346 23C350 24 354 25 359 26C363 27 368 28 372 29C377 29 381 30 386 30C390 31 397 31 399 31C401 31 400 31 400 31"/>
+                    <path d="M179 103C175 104 169 105 165 107C161 109 157 111 154 114C151 117 148 121 147 125C146 129 146 135 148 138C150 142 155 145 158 147C162 149 167 150 171 151C175 152 180 152 184 152C189 152 193 152 198 151C202 151 206 150 210 148C214 146 219 144 221 141C224 139 227 134 227 130C228 126 225 122 223 118C221 115 217 112 213 109C209 107 205 105 200 104C196 103 191 102 187 102C183 102 182 102 179 103Z"/>
+                    <path d="M30 160C29 158 25 153 23 149C21 145 19 140 18 136C17 131 17 127 18 122C18 118 20 114 22 110C24 106 27 102 29 98C32 95 36 91 39 88C42 85 46 83 49 80C53 78 56 76 60 73C64 71 68 69 72 68C76 66 80 64 84 63C88 61 92 60 96 58C101 57 105 56 110 55C114 54 118 53 123 52C127 51 131 51 136 50C140 49 145 48 149 46C153 44 157 42 160 39C164 37 166 33 170 30C173 27 177 23 180 21C184 19 189 18 193 17C197 16 202 16 206 16C211 16 215 16 220 16C224 17 228 17 233 18C237 18 242 18 246 19C251 19 255 19 260 20C264 20 269 20 273 20C277 21 282 21 286 22C291 22 295 22 300 23C304 24 309 25 313 25C318 26 322 27 326 28C331 30 335 31 340 32C344 33 348 35 352 36C356 38 361 39 365 41C369 42 373 44 377 45C381 47 386 49 389 50C393 51 398 52 400 53"/>
+                    <path d="M213 160C215 159 221 157 225 155C229 154 234 151 237 148C240 145 243 141 243 137C244 133 242 128 240 124C238 120 235 117 232 113C229 110 225 107 221 105C218 102 214 100 210 98C206 97 202 95 198 94C193 94 189 93 184 93C180 94 175 94 171 96C167 97 163 98 159 101C155 103 151 105 147 108C144 111 140 114 138 117C135 121 133 125 132 129C130 134 130 138 130 142C131 146 134 151 137 154C139 157 145 159 147 160"/>
+                    <path d="M254 160C255 158 261 153 262 150C263 146 263 141 261 137C260 133 257 129 255 125C252 122 249 118 246 115C243 112 240 109 237 106C233 104 230 101 226 98C223 96 219 94 215 92C211 90 207 88 202 86C198 85 193 83 189 83C185 82 180 82 176 83C171 84 167 85 163 87C159 89 156 91 152 93C148 96 144 98 140 101C137 104 133 107 130 110C127 113 124 117 121 120C118 124 116 128 113 131C110 134 108 138 104 141C100 143 96 145 92 146C87 147 83 148 78 147C74 147 69 146 65 145C61 143 56 142 53 139C49 137 45 133 43 129C41 126 39 121 40 117C40 112 41 108 43 104C45 100 48 96 51 93C54 90 58 87 62 84C65 82 70 79 73 77C77 75 82 73 86 72C90 70 94 68 98 67C103 66 107 65 112 64C116 63 121 62 125 62C129 61 134 61 138 60C143 60 147 60 152 59C156 58 161 57 164 55C168 53 171 49 173 46C176 42 177 38 180 35C183 31 187 28 191 26C195 24 200 23 204 23C209 22 213 22 218 22C222 22 227 23 231 23C235 23 240 24 244 24C249 25 253 25 258 25C262 26 267 26 271 26C276 27 280 27 284 28C289 28 293 29 298 29C302 30 307 31 311 32C316 33 320 34 324 35C329 37 333 38 337 40C341 41 345 43 349 44C354 46 358 48 362 50C366 52 370 55 374 57C378 59 382 61 386 63C389 66 395 69 397 70C400 72 400 72 400 72"/>
+                    <path d="M300 160C299 158 296 152 293 148C291 144 287 141 284 138C280 135 277 132 274 129C271 126 267 124 264 121C261 118 258 115 254 112C251 109 247 106 244 103C240 100 237 97 233 95C230 92 226 90 222 87C219 85 215 82 211 80C207 77 203 75 200 72C196 70 192 66 190 63C188 59 188 54 188 50C189 46 190 41 193 37C196 34 200 32 204 30C208 29 213 29 218 28C222 28 227 29 231 29C235 29 240 29 244 30C249 30 253 31 258 31C262 31 267 32 271 32C276 32 280 33 284 33C289 34 293 34 298 35C302 36 307 37 311 38C316 39 320 40 324 42C328 43 333 45 337 47C341 48 345 50 348 52C352 54 356 56 360 59C364 61 368 64 371 67C375 69 378 72 382 75C385 78 388 81 391 84C394 87 399 91 400 93"/>
+                    <path d="M120 75C123 75 131 75 134 77C136 79 136 84 135 88C134 91 129 94 126 97C123 100 120 103 116 107C113 110 110 113 106 116C102 118 99 121 95 122C90 124 85 125 81 125C77 124 72 123 69 121C66 118 63 113 63 109C63 105 66 101 68 97C71 94 74 91 78 88C81 86 85 84 89 82C93 80 98 79 102 78C106 76 112 76 116 75C119 75 117 75 120 75Z"/>
+                    <path d="M220 35C224 35 228 35 233 35C237 35 242 35 246 35C251 36 255 36 260 36C264 37 269 37 273 37C277 38 282 38 286 39C291 39 295 40 299 41C304 42 308 43 312 44C316 45 320 47 325 48C329 50 333 52 337 54C341 56 345 58 348 60C352 63 356 66 360 68C363 71 366 74 369 77C372 80 375 84 378 88C381 91 383 96 385 100C386 104 387 108 388 113C388 117 388 122 387 126C385 130 383 134 380 137C377 140 373 142 368 143C364 145 360 145 355 146C351 146 346 146 342 145C337 145 333 144 328 143C324 142 320 140 316 139C311 138 307 136 303 134C299 133 295 131 291 128C287 126 283 124 280 122C276 119 273 117 269 114C265 112 262 109 258 106C255 103 251 100 247 97C244 95 240 92 237 89C234 87 230 84 227 81C223 78 219 75 216 72C213 69 209 66 207 63C205 59 202 55 202 51C203 47 205 42 208 39C211 37 215 36 220 35Z"/>
+                    <path d="M233 42C236 42 242 41 246 41C251 41 255 42 260 42C264 42 269 42 273 43C277 43 282 43 286 44C291 45 295 45 300 46C304 47 308 48 313 50C317 51 321 53 325 55C329 56 333 58 337 61C341 63 345 66 348 68C352 71 355 74 358 78C361 81 364 84 366 88C368 92 369 97 370 101C370 106 369 110 367 114C365 118 362 121 358 124C354 126 350 127 346 128C341 129 337 129 332 129C328 129 323 129 319 128C314 127 310 126 306 125C301 123 297 122 293 120C289 118 285 116 282 114C278 112 274 109 271 107C267 104 263 102 260 99C256 96 253 94 249 91C246 88 242 85 239 82C235 79 232 76 229 73C226 70 223 67 221 63C219 59 216 54 217 51C218 47 225 44 227 43C230 41 230 42 233 42Z"/>
+                    <path d="M249 48C253 48 258 48 263 48C267 48 271 48 276 48C280 49 285 49 289 50C294 51 298 52 303 53C307 54 311 55 315 57C319 58 323 60 327 62C331 64 335 67 339 70C342 73 346 76 348 79C351 83 354 87 355 91C356 95 356 100 355 104C354 108 350 111 347 114C343 116 338 117 334 118C330 119 325 119 321 119C316 118 312 118 308 117C303 116 299 114 295 113C291 111 287 109 283 107C279 105 275 102 271 100C267 97 264 95 261 92C257 89 253 86 250 83C247 80 243 77 241 73C238 70 234 66 233 63C233 59 234 54 237 51C239 49 245 49 249 48Z"/>
+                    <path d="M268 55C271 55 277 55 282 55C286 55 291 56 295 57C299 58 304 59 308 60C312 62 317 64 321 66C325 68 328 70 331 73C335 76 338 80 340 84C342 88 344 93 343 96C342 100 338 104 334 107C330 109 325 109 321 110C316 110 312 109 308 109C303 108 299 106 295 105C291 103 287 101 283 99C279 97 275 94 271 92C268 89 264 86 261 83C257 80 253 76 252 72C250 68 248 62 250 60C252 57 260 56 263 55C266 54 265 55 268 55Z"/>
+                    <path d="M279 63C283 62 288 63 292 63C297 64 301 65 305 67C310 68 314 70 318 73C322 76 326 79 327 83C329 87 329 92 326 95C324 98 318 99 314 100C310 100 305 99 301 98C296 97 292 96 288 93C284 91 280 89 277 86C273 83 269 80 268 76C266 73 267 67 269 65C271 63 275 63 279 63Z"/>
+                </g>
+            </svg>
+            <div class="ident">
+            <img class="portrait u-photo" src="/assets/gary-gale.jpg" width="480" height="480" decoding="async" alt="Gary Gale">
+            <div>
+                <p class="series">Explorer Series · Teddington &amp; the Tidal Limit</p>
+                <h1 class="p-name">Gary Gale</h1>
+                <p class="strap p-job-title">Geotechnologist, map addict, geographer and occasional DJ</p>
+            </div>
+            </div>
+            <div class="sheetno"><b>161</b><span>London South</span></div>
+        </header>
+
+        <main class="face">
+            <div class="contour">
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C22 2 38 10 62 6S104 2 126 7s44 4 74 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <h2>Position</h2>
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5C28 9 50 3 76 7s40 6 62 1 42-4 62 2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+
+            <p class="gloss">TQ 160 708 · 51°25′28″N 000°19′57″W · 10 m above mean sea level</p>
+            <p>I've worked in mapping and location for over thirty-five years, through a combination of luck and occasional good judgement. I'm currently CTO at <a href="https://www.kammadata.com/" rel="noopener" target="_blank">Kamma</a>, a geotech, proptech and regtech company in London's old newspaper district.</p>
+            <p>When I'm not at home or in an office I work from anywhere with good coffee, free Wi-Fi and somewhere to charge a MacBook Pro.</p>
+            <p>I live in Teddington with my family, a few hundred metres from the point where the Thames stops being tidal. Our house runs on Macs and macOS (because it's basically BSD UNIX with a lovely user interface), Debian and Ubuntu Linux and Raspberry Pi's.</p>
+            <p>An occasional DJ who loves trance and techno, I'm a scifi fan who thinks removing Deckard's voiceover from Blade Runner was entirely the right call.</p>
+            <p>Despite prevailing wisdom, I hold that espresso, rare steak and chocolate should be considered food groups.</p>
+
+            <div class="contour">
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C24 3 44 9 68 5s38 5 60 2 46 3 72-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <h2>Track</h2>
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C26 8 46 2 70 6s44 5 66 0 40 4 64 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+            <p class="gloss">Unmetalled, unfenced, generally passable. Grid references given where the National Grid reaches.</p>
+            <div class="track">
+                <div class="current">
+                    <p class="role"><a href="https://www.kammadata.com/" rel="noopener" target="_blank">Kamma</a> - <span>CTO</span></p>
+                    <p class="fix">TQ 315 811 · London · 2021-</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://what3words.com/" rel="noopener" target="_blank">what3words</a> - <span>CTO</span></p>
+                    <p class="fix">TQ 247 818 · London</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://www.ordnancesurvey.co.uk/" rel="noopener" target="_blank">Ordnance Survey</a> - <span>Head of APIs</span></p>
+                    <p class="fix">SU 372 155 · Southampton</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://web.archive.org/web/20131105203401/http://www.lokku.com/" rel="noopener" target="_blank">Lokku</a> - <span>Geotechnologist in residence</span></p>
+                    <p class="fix">TQ 317 821 · London</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://here.com" rel="noopener" target="_blank">Nokia &amp; HERE Maps</a> - <span>Director of Places; Global Community Programs</span></p>
+                    <p class="fix">52.5308 N 13.3850 E · Berlin</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://developer.yahoo.com/boss/geo/" rel="noopener" target="_blank">Yahoo!</a> - <span>Head of Geo Technologies, UK</span></p>
+                    <p class="fix">TQ 299 811 · London</p>
+                </div>
+                <div>
+                    <p class="role"><a href="https://www.esa.int/About_Us/ESRIN" rel="noopener" target="_blank">European Space Agency</a> - <span>ESRIN. Actual rocket science.</span></p>
+                    <p class="fix">41.8269 N 12.6742 E · Frascati</p>
+                </div>
+            </div>
+
+            <div class="contour">
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C22 10 42 4 66 8s42-4 64 0 44 6 70 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <h2>Recent writing</h2>
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C26 4 48 9 72 5s38 3 60 1 46 4 68-1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+            <p class="gloss">Longer form writing at <a href="https://www.vicchi.org/" rel="noopener" target="_blank">vicchi.org</a>, where I've been blogging since 2001.</p>
+            {{ post.text() }}
+
+            <div class="contour">
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5C24 9 46 3 68 7s40 4 62 1 44 5 70 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <h2>Also</h2>
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C28 3 48 8 74 4s40 6 62 2 40-3 64 2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+            <p>A Fellow of the <a href="https://www.rgs.org/" rel="noopener" target="_blank">Royal Geographical Society</a> and a Red Hat Certified Engineer, I've sat on the executive of the <a href="https://www.agi.org.uk/" rel="noopener" target="_blank">AGI</a>, founded the Location Forum, co-founded WhereCamp EU and chaired the W3G conference.</p>
+            I created and maintain the <a href="https://www.vaguelyrudeplacesmap.com/" rel="noopener" target="_blank">Vaguely Rude Places Map</a> as well as keeping Yahoo's <a href="https://www.woeplanet.org/" rel="noopener" target="_blank">WOEID data</a> online.</p>
+
+            <div class="contour">
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C26 2 44 9 70 5s42 4 64 1 42 4 66-1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <h2>Key</h2>
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C22 8 46 2 72 6s38 6 60 1 44-3 68 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+            <ul class="key">
+                <li><a class="u-email" href="mailto:gary@vicchi.org"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20" stroke="currentColor" stroke-width="2"/></svg><span class="label">Email</span></a></li>
+                <li><a rel="me noopener" href="https://mapstodon.space/@vicchi" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/></svg><span class="label">Mastodon</span></a></li>
+                <li><a href="https://github.com/vicchi/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2.5"/></svg><span class="label">GitHub</span></a></li>
+                <li><a href="https://www.linkedin.com/in/garygale/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20" stroke="currentColor" stroke-width="1"/><path d="M1 8h20" stroke="currentColor" stroke-width="1"/></svg><span class="label">LinkedIn</span></a></li>
+                <li><a href="https://www.flickr.com/people/vicchi/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><circle cx="6" cy="5" r="2.2" fill="currentColor"/><circle cx="16" cy="5" r="2.2" fill="currentColor"/></svg><span class="label">Flickr</span></a></li>
+                <li><a href="https://www.instagram.com/vicchi/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><rect x="6.7" y="0.8" width="8.6" height="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="label">Instagram</span></a></li>
+                <li><a href="https://listenbrainz.org/user/vicchi/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M2 8l4-6 4 6 4-6 4 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="label">ListenBrainz</span></a></li>
+                <li><a href="https://www.mixcloud.com/vicchi/" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M7 1l8 4-8 4z" fill="currentColor"/></svg><span class="label">MixCloud</span></a></li>
+                <li><a href="https://www.vicchi.org/feeds/rss.xml" rel="noopener" target="_blank"><svg viewBox="0 0 22 10" aria-hidden="true"><circle cx="11" cy="5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="label">RSS</span></a></li>
+            </ul>
+
+            <footer>
+                <div class="scalebar"></div>
+                <div class="scalelabels"><span>0</span><span>500 m</span><span>1 km</span></div>
+                <p class="meta">Grid interval 1 km · EPSG:27700 · EPSG:4326 · <span class="p-locality">Teddington</span>, <span class="p-region">London</span>, <span class="p-country-name">UK</span> · © Gary Gale {{ copyright_year }} · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"Person",
+        "name":"Gary Gale",
+        "url":"{{ garygale_url }}",
+        "jobTitle":"Chief Technology Officer",
+        "worksFor":{"@type":"Organization","name":"Kamma","url":"https://www.kammadata.com/"},
+        "address":{"@type":"PostalAddress","addressLocality":"Teddington","addressRegion":"London","addressCountry":"GB"},
+        "sameAs":[
+            "https://www.vicchi.org/",
+            "https://mapstodon.space/@vicchi",
+            "https://github.com/vicchi/",
+            "https://www.linkedin.com/in/garygale/",
+            "https://www.flickr.com/people/vicchi/",
+            "https://www.instagram.com/vicchi/"
+        ]
+    }
+    </script>
+</body>
+</html>

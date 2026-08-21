@@ -1,0 +1,14 @@
+{#  -*- coding: utf-8 -*- #}
+{# Recent writing list for garygale.tmpl. Rendered by the post_list shortcode in
+   garygale/index.html. Permalinks are absolute; the page is served from a
+   different host to the posts it links to. #}
+{% block content %}
+<ul class="posts">
+  {% for post in posts %}
+  <li>
+    <a href="{{ post.permalink(lang, absolute=True) }}" rel="noopener" target="_blank">{{ post.title(lang)|e }}</a>
+    <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.day }} {{ post.date.strftime('%B') }} {{ post.date.year }}</time>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

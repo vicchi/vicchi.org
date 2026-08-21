@@ -39,7 +39,7 @@ setup:
 	uv sync
 	cp -R node_modules/staticfy-theme/themes site/
 
-PHONY: theme-scripts
+.PHONY: theme-scripts
 theme-scripts: node_modules/leaflet/dist/leaflet.js*
 	cp src/js/${THEME_CONFIG} $(ASSETS_DIR)/js/config.js
 
@@ -63,14 +63,38 @@ BUILD_TARGETS := theme-scripts theme-css site
 .PHONY: build
 build: $(BUILD_TARGETS) ## Build everything
 
-.PHONY: serve
-serve: build ## Build and locally serve the site
-	(cd site && nikola serve -p ${NIKOLA_PORT} --conf=${NIKOLA_CONFIG})
+GARYGALE_PORT ?= 8889
+GARYGALE_ROOT := site/public/garygale
+SERVE_ADDRESS ?= 0.0.0.0
 
-.PHONY: deploy
-deploy: build	## Deploy to production
+.PHONY: serve-vicchi
+serve-vicchi: build	## Build and locally serve vicchi.org
+	(cd site && nikola serve -a $(SERVE_ADDRESS) -p ${NIKOLA_PORT} --conf=${NIKOLA_CONFIG})
+
+.PHONY: serve-garygale
+serve-garygale: build	## Build and locally serve garygale.com
+	python3 -m http.server --bind $(SERVE_ADDRESS) --directory $(GARYGALE_ROOT) ${GARYGALE_PORT}
+
+.PHONY: serve
+serve: build ## Build and locally serve both sites
+	python3 -m http.server --bind $(SERVE_ADDRESS) --directory $(GARYGALE_ROOT) ${GARYGALE_PORT} &
+	garygale_pid=$$!
+	trap "kill $$garygale_pid 2>/dev/null || true" EXIT INT TERM
+	(cd site && nikola serve -a $(SERVE_ADDRESS) -p ${NIKOLA_PORT} --conf=${NIKOLA_CONFIG})
+
+.PHONY: deploy-vicchi
+deploy-vicchi: build	## Build and deploy vicchi.org to production
 	(cd site && nikola deploy)
 	# ansible-playbook playbooks/deploy.yml
+
+.PHONY: deploy-garygale
+deploy-garygale: build	## Build and deploy garygale.com to production
+	(cd site && nikola deploy garygale)
+
+DEPLOY_TARGETS := build deploy-vicchi deploy-garygale
+
+.PHONY: deploy
+deploy: $(DEPLOY_TARGETS)	## Build and deploy everything
 
 # No .env file; fail the build
 else

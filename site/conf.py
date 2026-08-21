@@ -4,10 +4,24 @@
 Nikola configuration file for www.vicchi.org
 """
 
+import hashlib
+import pathlib
 import time
 
 import dateparser
 import emoji
+
+
+def asset_fingerprint(path: str) -> str:
+    """
+    Short content hash of a static asset, for cache busting
+    """
+
+    asset = pathlib.Path(path)
+    if not asset.is_file():
+        return "0"
+
+    return hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
 
 
 def emojify_filter(value: str) -> str:
@@ -272,6 +286,7 @@ PAGES = (
     ("pages/*.rst", "pages", "page.tmpl"),
     ("pages/*.txt", "pages", "page.tmpl"),
     ("pages/*.html", "pages", "page.tmpl"),
+    ("garygale/*.html", "", "garygale.tmpl"),
 )
 
 
@@ -695,10 +710,17 @@ REDIRECTIONS = []
 # named `default` will be executed.  You can use as many presets
 # in a `nikola deploy` command as you like.
 DEPLOY_COMMANDS = {
+    # www.vicchi.org; garygale/ is built into public/ but belongs to another
+    # host, so it is held back here and shipped by the "garygale" preset.
     "default": [
-        "rsync --progress -e ssh -rav --delete public/ manager@fielding.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
+        "rsync --progress -e ssh -rav --delete --exclude=garygale/ public/ manager@fielding.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
         "rsync --progress -e ssh -rav --delete statuslog.json manager@fielding.vicchi.org:/var/cloud/feeds-api/storage/feeds-api/static/",
-    ]
+    ],
+    # www.garygale.com; COPY_SOURCES emits a garygale.src.html alongside the
+    # page, which is of no interest to anyone but this build
+    "garygale": [
+        "rsync --progress -e ssh -rav --delete --exclude=*.src.html public/garygale/ manager@fielding.vicchi.org:/var/cloud/site-garygale.com/storage/webroot/",
+    ],
 }
 
 # github_deploy configuration
@@ -1081,7 +1103,16 @@ STRIP_INDEXES = True
 # from indexing and other robotic spidering. * is supported. Will only be effective
 # if SITE_URL points to server root. The list is used to exclude resources from
 # /robots.txt and /sitemap.xml, and to inform search engines about /sitemapindex.xml.
-ROBOTS_EXCLUSIONS = ["/downloads/*", "/assets/*", "/wp-content/*"]
+ROBOTS_EXCLUSIONS = [
+    "/downloads/*",
+    "/assets/*",
+    "/wp-content/*",
+    # garygale/ is deployed to www.garygale.com, not here. This only covers
+    # robots.txt; the sitemap task never consults ROBOTS_EXCLUSIONS for a
+    # pretty-URL directory, so the page also carries "status: private", which
+    # is the hook the sitemap does honour
+    "/garygale/",
+]
 
 # Instead of putting files in <slug>.html, put them in <slug>/index.html.
 # No web server configuration is required. Also enables STRIP_INDEXES.
@@ -1442,6 +1473,11 @@ TEMPLATE_FILTERS = {"dateparser": dateparser_filter, "emojify": emojify_filter}
 # It can be anything, data, functions, modules, etc.
 GLOBAL_CONTEXT = {
     "version": "1.0.0",
+    # www.garygale.com; built here, deployed elsewhere, so it cannot use
+    # SITE_URL or the _link/abs_link helpers
+    "garygale_url": "https://www.garygale.com/",
+    "garygale_css_v": asset_fingerprint("files/garygale/assets/garygale.css"),
+    "copyright_year": time.strftime("%Y"),
     "links": {
         "mail": "gary@vicchi.org",
         "github": "https://github.com/vicchi/",
