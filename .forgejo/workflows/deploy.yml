@@ -45,8 +45,13 @@ jobs:
           echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
 
       - name: Install dependencies
+        # The image's global yarn is 1.22, which exits when packageManager names
+        # yarn 4. corepack enable swaps in a shim that runs the pinned release.
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
         run: |
-          yarn install --frozen-lockfile
+          corepack enable
+          yarn install --immutable
           uv sync --frozen
 
       # The Makefile's setup step, then its production build: theme-scripts,

@@ -34,7 +34,7 @@ help: ## Show this help message
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' Makefile
 
 .PHONY: setup
-setup:
+setup:	## Setup/install dependencies
 	yarn install
 	uv sync
 	$(MAKE) theme

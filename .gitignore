@@ -8,3 +8,6 @@ site/cache/
 site/public/
 site/state_data.json
 site/themes/
+.yarn/*
+!.yarn/patches
+!.yarn/releases
