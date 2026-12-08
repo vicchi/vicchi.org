@@ -1,0 +1,100 @@
+---
+# Builds www.vicchi.org and www.garygale.com from a single Nikola build and rsyncs
+# both into the webroots that home-infra's ansible/playbooks/vicchi.org.yml provisions
+# on fielding.vicchi.org. home-infra creates the stacks; this workflow ships content.
+#
+# Repository secret:
+#   DEPLOY_SSH_KEY      private key for manager@fielding.vicchi.org
+# Repository variable:
+#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 fielding.vicchi.org`
+
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+# Two overlapping runs would rsync --delete into the same webroots
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  DEPLOY_TARGET: manager@fielding.vicchi.org
+  DEPLOY_ROOT: /var/cloud
+  UV_VERSION: 0.9.5
+
+jobs:
+  deploy:
+    # node:24-trixie, per forgejo_runner_labels in home-infra's code-services role
+    runs-on: docker
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Install rsync
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends rsync
+
+      - name: Install uv
+        run: |
+          curl -LsSf "https://astral.sh/uv/${UV_VERSION}/install.sh" | sh
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+
+      - name: Install dependencies
+        run: |
+          yarn install --frozen-lockfile
+          uv sync --frozen
+
+      # The Makefile's setup step, then its production build: theme-scripts,
+      # theme-css, then site. site/themes is gitignored; the theme comes only from
+      # the staticfy-theme release pinned in package.json.
+      - name: Install the staticfy theme
+        run: cp -R node_modules/staticfy-theme/themes site/
+
+      - name: Install the production theme config
+        run: cp src/js/config.js site/themes/staticfy/assets/js/config.js
+
+      - name: Build the theme CSS
+        run: >-
+          npx @tailwindcss/cli
+          --input src/css/tailwind.css
+          --output site/themes/staticfy/assets/css/tailwind.css
+
+      - name: Build both sites
+        working-directory: site
+        run: uv run nikola build --conf=conf.py
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 0700 "${HOME}/.ssh"
+          printf '%s\n' "${DEPLOY_SSH_KEY}" > "${HOME}/.ssh/id_ed25519"
+          chmod 0600 "${HOME}/.ssh/id_ed25519"
+          printf '%s\n' "${DEPLOY_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
+
+      # garygale/ is built into public/ but served by its own stack
+      - name: Deploy www.vicchi.org
+        run: |
+          rsync -e "ssh -o StrictHostKeyChecking=yes" -av --delete --exclude=garygale/ \
+            site/public/ "${DEPLOY_TARGET}:${DEPLOY_ROOT}/site-vicchi.org/storage/webroot/"
+
+      # COPY_SOURCES emits garygale.src.html alongside the page; only the build needs it
+      - name: Deploy www.garygale.com
+        run: |
+          rsync -e "ssh -o StrictHostKeyChecking=yes" -av --delete --exclude='*.src.html' \
+            site/public/garygale/ "${DEPLOY_TARGET}:${DEPLOY_ROOT}/site-garygale.com/storage/webroot/"
+
+      - name: Deploy the feeds-api statuslog
+        run: |
+          rsync -e "ssh -o StrictHostKeyChecking=yes" -av \
+            site/statuslog.json "${DEPLOY_TARGET}:${DEPLOY_ROOT}/feeds-api/storage/feeds-api/static/"
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f "${HOME}/.ssh/id_ed25519"

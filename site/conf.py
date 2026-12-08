@@ -709,19 +709,9 @@ REDIRECTIONS = []
 # to `nikola deploy`.  If no arguments are specified, a preset
 # named `default` will be executed.  You can use as many presets
 # in a `nikola deploy` command as you like.
-DEPLOY_COMMANDS = {
-    # www.vicchi.org; garygale/ is built into public/ but belongs to another
-    # host, so it is held back here and shipped by the "garygale" preset.
-    "default": [
-        "rsync --progress -e ssh -rav --delete --exclude=garygale/ public/ manager@fielding.vicchi.org:/var/cloud/site-vicchi.org/storage/webroot/",
-        "rsync --progress -e ssh -rav --delete statuslog.json manager@fielding.vicchi.org:/var/cloud/feeds-api/storage/feeds-api/static/",
-    ],
-    # www.garygale.com; COPY_SOURCES emits a garygale.src.html alongside the
-    # page, which is of no interest to anyone but this build
-    "garygale": [
-        "rsync --progress -e ssh -rav --delete --exclude=*.src.html public/garygale/ manager@fielding.vicchi.org:/var/cloud/site-garygale.com/storage/webroot/",
-    ],
-}
+# Unused. .forgejo/workflows/deploy.yml builds and rsyncs both sites, and
+# statuslog.json, to fielding.vicchi.org on every push to master.
+DEPLOY_COMMANDS = {}
 
 # github_deploy configuration
 # For more details, read the manual:

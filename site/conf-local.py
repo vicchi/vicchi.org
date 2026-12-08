@@ -693,12 +693,8 @@ REDIRECTIONS = []
 # to `nikola deploy`.  If no arguments are specified, a preset
 # named `default` will be executed.  You can use as many presets
 # in a `nikola deploy` command as you like.
-DEPLOY_COMMANDS = {
-    'default': [
-        "rsync --progress -e ssh -rav --delete public ubuntu@web.vicchi.org:/var/www/vicchi.org/site/",
-        "rsync --progress -e ssh -rav --delete statuslog.json ubuntu@web.vicchi.org:/var/www/feed-proxy/data-stores/static/"
-    ]
-}
+# Unused. .forgejo/workflows/deploy.yml deploys the production build.
+DEPLOY_COMMANDS = {}
 
 # github_deploy configuration
 # For more details, read the manual:
