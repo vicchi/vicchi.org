@@ -14,6 +14,11 @@
         "staticfy-theme": "https://github.com/vicchi/staticfy-theme.git#v1.0.5",
         "tailwindcss": "^4.3.3"
     },
+    "resolutions": {
+        "tar": "^8.0.2",
+        "source-map-js": "^1.2.2",
+        "postcss-selector-parser": "^6.1.5"
+    },
     "browserslist": [
         "last 2 versions"
     ]
