@@ -10,7 +10,7 @@
         "@tailwindcss/cli": "^4.3.3",
         "@tailwindcss/typography": "^0.5.16",
         "leaflet": "^1.9.4",
-        "staticfy-theme": "https://github.com/vicchi/staticfy-theme.git#v1.0.4",
+        "staticfy-theme": "https://github.com/vicchi/staticfy-theme.git#v1.0.5",
         "tailwindcss": "^4.3.3"
     },
     "browserslist": [
