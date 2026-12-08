@@ -7,3 +7,4 @@ site/.doit.db*
 site/cache/
 site/public/
 site/state_data.json
+site/themes/

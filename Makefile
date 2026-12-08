@@ -37,6 +37,11 @@ help: ## Show this help message
 setup:
 	yarn install
 	uv sync
+	$(MAKE) theme
+
+# site/themes is gitignored; copy the staticfy-theme release pinned in package.json
+.PHONY: theme
+theme:
 	cp -R node_modules/staticfy-theme/themes site/
 
 .PHONY: theme-scripts
@@ -58,7 +63,7 @@ clean: ## Clean everything
 site:	## Build the site content
 	(cd site && nikola build --conf=${NIKOLA_CONFIG})
 
-BUILD_TARGETS := theme-scripts theme-css site
+BUILD_TARGETS := theme theme-scripts theme-css site
 
 .PHONY: build
 build: $(BUILD_TARGETS) ## Build everything
@@ -81,20 +86,6 @@ serve: build ## Build and locally serve both sites
 	garygale_pid=$$!
 	trap "kill $$garygale_pid 2>/dev/null || true" EXIT INT TERM
 	(cd site && nikola serve -a $(SERVE_ADDRESS) -p ${NIKOLA_PORT} --conf=${NIKOLA_CONFIG})
-
-.PHONY: deploy-vicchi
-deploy-vicchi: build	## Build and deploy vicchi.org to production
-	(cd site && nikola deploy)
-	# ansible-playbook playbooks/deploy.yml
-
-.PHONY: deploy-garygale
-deploy-garygale: build	## Build and deploy garygale.com to production
-	(cd site && nikola deploy garygale)
-
-DEPLOY_TARGETS := build deploy-vicchi deploy-garygale
-
-.PHONY: deploy
-deploy: $(DEPLOY_TARGETS)	## Build and deploy everything
 
 # No .env file; fail the build
 else
